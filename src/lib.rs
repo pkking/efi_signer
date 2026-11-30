@@ -13,12 +13,11 @@
  *  * // See the Mulan PSL v2 for more details.
  *
  */
-#![feature(buf_read_has_data_left)]
 use crate::error::{
     AlgorithmSnafu, AuthenticodeSnafu, CertDecodeSnafu, ConvertPEM2PKCS7Snafu,
     InvalidMagicInOptHdrSnafu, MissingOptHdrSnafu, NoDigestAlgoSnafu, OpenFileSnafu, PESnafu,
     ParseCertificateSnafu, ParseImageSnafu, ParsePrivateKeySnafu, PemDecodeSnafu, PemFileSnafu,
-    ReadBtyeSnafu, ReadLeftDataSnafu, Result, WinCertSnafu, WriteBtyeSnafu,
+    ReadBtyeSnafu, Result, WinCertSnafu, WriteBtyeSnafu,
 };
 use byteorder::{LittleEndian, ReadBytesExt, WriteBytesExt};
 use der::{DecodePem, Encode};
@@ -49,7 +48,7 @@ use cms::content_info::ContentInfo;
 
 use std::fmt::Display;
 use std::fs::{read, File};
-use std::io::{BufRead, BufReader, Cursor};
+use std::io::{BufReader, Cursor};
 use std::mem;
 use std::path::{Path, PathBuf};
 use std::str;
@@ -426,7 +425,7 @@ impl<'a> EfiImage<'a> {
             cert_table = Some(EfiImage::get_cert_table_section(pe, raw)?);
             // there maybe more than one signature
             // so we scan over all the cert table
-            while rdr.has_data_left().context(ReadLeftDataSnafu {})? {
+            while (rdr.position() as usize) < raw.len() {
                 // “length” indicating the length of the structure, include the header itself
                 // so the length of the signed data should be length - 4 - 2 - 2
                 let length = rdr.read_u32::<LittleEndian>().context(ReadBtyeSnafu {
