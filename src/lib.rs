@@ -635,7 +635,7 @@ impl<'a> EfiImage<'a> {
         // use the SizeOfRawData filed in to SectionHeader structure to determine the amount of data to hash
         // 12 add sections SizeOfRawData value to SUM_OF_BYTES_HASHED
         // 13 repeat steps 11 and 12 for all the sections
-        temp_tables.sort_by(|&a, &b| a.pointer_to_raw_data.cmp(&b.pointer_to_raw_data));
+        temp_tables.sort_by_key(|&a| a.pointer_to_raw_data);
 
         for sec in temp_tables {
             debug!(
@@ -902,7 +902,7 @@ impl<'a> EfiImage<'a> {
         if let Some(a) = self.get_digest_algo()? {
             warn!(
                 "a digest algorithm:{} already existed, ignore input args {}",
-                a, &algo
+                a, algo
             );
             real_alog = a;
         }
