@@ -105,7 +105,7 @@ fn test_do_sign_signature_invalid_cert_pem() {
     assert!(result.is_err());
     assert_eq!(
         result.unwrap_err().to_string(),
-        "Parse certificate failed, invalid PEM provided: couldn't decode base64: Invalid symbol 95, offset 7."
+        "Parse certificate failed, invalid PEM provided: couldn't decode base64: Invalid byte 95, offset 7."
     );
 }
 
@@ -129,7 +129,7 @@ fn test_do_sign_signature_invalid_private_key_pem() {
     assert!(result.is_err());
     assert_eq!(
         result.unwrap_err().to_string(),
-        "Parse private key failed, invalid PEM provided: couldn't decode base64: Invalid symbol 95, offset 7."
+        "Parse private key failed, invalid PEM provided: couldn't decode base64: Invalid byte 95, offset 7."
     );
 }
 
