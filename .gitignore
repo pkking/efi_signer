@@ -2,3 +2,4 @@
 /Cargo.lock
 /EFI
 /.vscode
+/crates.token
